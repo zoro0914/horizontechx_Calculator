@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(108, 162, 160);
+}
+.calculator {
+  width: min(100%, 320px);
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+}
+input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.25);
+  font-size: 2rem;
+  text-align: right;
+  color: white;
+}
+input::placeholder {
+  color: aliceblue;
+}
+.preview {
+  color: rgba(255, 255, 255, 0.75);
+  text-align: right;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  min-height: 1.35rem;
+}
+.btn {
+  display: grid;
+  gap: 12px;
+}
+.btn > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+button {
+  border: none;
+  padding: 0;
+  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 10px 18px rgba(0, 0, 0, 0.2);
+}
+.eqbtn {
+  background: rgb(13, 77, 75);
+  color: white;
+  font-size: 1.4rem;
+  border-radius: 22px;
+}
+@media (max-width: 500px) {
+  body {
+    padding: 20px;
+    height: auto;
+    align-items: flex-start;
+  }
+  .calculator {
+    padding: 18px;
+  }
+  input {
+    font-size: 1.7rem;
+    padding: 12px 14px;
+  }
+  button {
+    font-size: 1rem;
+  }
+  .eqbtn {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 360px) {
+  .calculator {
+    width: 100%;
+    padding: 14px;
+  }
+  input {
+    font-size: 1.5rem;
+  }
+  button {
+    font-size: 0.95rem;
+    aspect-ratio: 1 / 1;
+  }
+  .btn > div {
+    gap: 8px;
+  }
+}
